@@ -119,7 +119,6 @@ _How does this code integrate with the rest of your system? What is the core mec
 ### 5. Oral Defense Self-Check
 
 - [x] We can explain every single line of this code.
-- [x] We understand how the asynchronous operations/CSS classes used here affect other components.
 - [x] We know exactly which file and line numbers this code is located in our repository.
 
 ### 1. High-Level Goal
@@ -161,7 +160,6 @@ _How does this code integrate with the rest of your system? What is the core mec
 ### 5. Oral Defense Self-Check
 
 - [ x ] We can explain every single line of this code.
-- [ x ] We understand how the asynchronous operations/CSS classes used here affect other components.
 - [ x ] We know exactly which file and line numbers this code is located in our repository.
 
 
@@ -189,7 +187,6 @@ _How does this code integrate with the rest of your system? What is the core mec
 ### 5. Oral Defense Self-Check
 
 - [x] We can explain every single line of this code.
-- [x] We understand how the asynchronous operations/CSS classes used here affect other components.
 - [x] We know exactly which file and line numbers this code is located in our repository.
 
 ---
@@ -218,5 +215,4 @@ _How does this code integrate with the rest of your system? What is the core mec
 ### 5. Oral Defense Self-Check
 
 - [x] We can explain every single line of this code.
-- [x] We understand how the asynchronous operations/CSS classes used here affect other components.
 - [x] We know exactly which file and line numbers this code is located in our repository.
