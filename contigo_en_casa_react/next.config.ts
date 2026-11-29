@@ -1,4 +1,8 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
+
+const backendUrl = (
+  process.env.BACKEND_URL || 'https://contigo-en-casa.onrender.com'
+).replace(/\/+$/, '');
 
 const nextConfig: NextConfig = {
   /* config options here */
@@ -10,11 +14,19 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: process.cwd(),
     rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
+      '*.css': {
+        loaders: ['@tailwindcss/turbopack'],
+        as: '*.css',
       },
     },
+  },
+  async rewrites() {
+    return [
+      {
+        source: '/backend/:path*',
+        destination: `${backendUrl}/:path*`,
+      },
+    ];
   },
 };
 
