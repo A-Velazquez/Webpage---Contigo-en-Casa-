@@ -9,6 +9,7 @@ const mongoose = require('mongoose');
 const { cargarEnv } = require('./config');
 const apiRoutes = require('./routes/api');
 const authRoutes = require('./routes/auth');
+const carePlanRoutes = require('./routes/carePlans');
 
 // Carga .env local si existe. En Render se usan las variables del entorno.
 cargarEnv();
@@ -112,8 +113,13 @@ async function iniciarServidor() {
             }
         }));
 
-        // Las rutas que dependen de req.session deben ir después del middleware.
+        // Rutas para gestionar planes de cuidado.
+        app.use('/api/care-plans', carePlanRoutes);
+
+        // Rutas generales de la API.
         app.use('/api', apiRoutes);
+
+        // Rutas de autenticación.
         app.use('/auth', authRoutes);
 
         // Se conserva el frontend original servido desde public/.

@@ -6,6 +6,7 @@ const links = [
   { href: "/", label: "Inicio" },
   { href: "/videoteca", label: "Videoteca de Cuidados" },
   { href: "/consultorio", label: "Consultorio Virtual" },
+  { href: "/mis-planes", label: "Mis planes" },
   { href: "/cuenta", label: "Cuenta" },
 ];
 export default function Navbar() {
