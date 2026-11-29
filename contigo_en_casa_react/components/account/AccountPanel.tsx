@@ -156,6 +156,7 @@ export default function AccountPanel() {
 
       setUser(result.user ?? null);
       setSection("overview");
+      window.dispatchEvent(new Event("cec-auth-changed"));
       setLoginPassword("");
 
       setAlert({
@@ -182,6 +183,7 @@ export default function AccountPanel() {
 
     try {
       await logoutUser();
+      window.dispatchEvent(new Event("cec-auth-changed"));
 
       setUser(null);
       setSection("overview");

@@ -1,4 +1,5 @@
 require('dotenv').config();
+const Notice = require('../models/Notice');
 
 exports.procesarConsultaIA = async (req, res) => {
     const { nombre, categoria, descripcion } = req.body;
@@ -62,17 +63,38 @@ exports.procesarConsultaIA = async (req, res) => {
 };
 
 
+
 exports.obtenerAvisos = async (req, res) => {
     try {
+        // Primero buscamos avisos publicados por los administradores.
+        const notices = await Notice.find({ activo: true })
+            .sort({ updatedAt: -1 })
+            .limit(5)
+            .lean();
+
+        if (notices.length > 0) {
+            return res.status(200).json(
+                notices.map(notice => ({
+                    id: notice._id.toString(),
+                    categoria: notice.categoria,
+                    titulo: notice.titulo,
+                    mensaje: notice.mensaje
+                }))
+            );
+        }
+
+        // Si no hay avisos publicados, conservamos el consejo dinámico de Gemini.
         const apiKey = process.env.AI_API_KEY;
 
         if (!apiKey) {
-            throw new Error("No hay API Key configurada en el .env");
+            throw new Error('No hay API Key configurada.');
         }
 
-        const geminiEndpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`;
+        const geminiEndpoint =
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`;
 
-        const promptTip = "Actúa como un especialista médico dando un consejo de bienestar personal breve, de no más de dos líneas";
+        const promptTip =
+            'Actúa como un especialista médico dando un consejo de bienestar personal breve, de no más de dos líneas.';
 
         const apiResponse = await fetch(geminiEndpoint, {
             method: 'POST',
@@ -87,33 +109,36 @@ exports.obtenerAvisos = async (req, res) => {
         });
 
         if (!apiResponse.ok) {
-            const errorBody = await apiResponse.text();
-            console.error("Error devuelto por Gemini API:", errorBody);
-            throw new Error("Error en la respuesta de Gemini");
+            throw new Error('Error en la respuesta de Gemini.');
         }
 
         const data = await apiResponse.json();
-        const textoGenerado = data.candidates[0].content.parts[0].text;
+        const textoGenerado =
+            data.candidates?.[0]?.content?.parts?.[0]?.text;
+
+        if (!textoGenerado) {
+            throw new Error('Gemini no devolvió un consejo válido.');
+        }
 
         return res.status(200).json([
             {
                 id: 1,
-                categoria: "Consejo del Día",
-                titulo: "Recomendación Médica",
+                categoria: 'Consejo del Día',
+                titulo: 'Recomendación Médica',
                 mensaje: textoGenerado.trim()
             }
         ]);
 
     } catch (error) {
-        console.error("Error al generar tip dinámico con IA:", error.message);
-        
-        // Default
+        console.error('Error al obtener avisos:', error.message);
+
+        // Si falla la base de datos o Gemini, mostramos un aviso de respaldo.
         return res.status(200).json([
             {
                 id: 1,
-                categoria: "Rehabilitación",
-                titulo: "Tip de Movilización",
-                mensaje: "Cambie de postura al paciente encamado frecuentemente para cuidar su piel y salud."
+                categoria: 'Rehabilitación',
+                titulo: 'Tip de Movilización',
+                mensaje: 'Cambie de postura al paciente encamado frecuentemente para cuidar su piel y salud.'
             }
         ]);
     }

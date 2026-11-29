@@ -10,6 +10,7 @@ const { cargarEnv } = require('./config');
 const apiRoutes = require('./routes/api');
 const authRoutes = require('./routes/auth');
 const carePlanRoutes = require('./routes/carePlans');
+const adminRoutes = require('./routes/admin');
 
 // Carga .env local si existe. En Render se usan las variables del entorno.
 cargarEnv();
@@ -113,14 +114,18 @@ async function iniciarServidor() {
             }
         }));
 
-        // Rutas para gestionar planes de cuidado.
+        // Planes privados de cada usuario.
         app.use('/api/care-plans', carePlanRoutes);
 
-        // Rutas generales de la API.
+        // Administración: avisos y cuentas.
+        app.use('/api/admin', adminRoutes);
+
+        // Rutas generales.
         app.use('/api', apiRoutes);
 
-        // Rutas de autenticación.
+        // Autenticacion
         app.use('/auth', authRoutes);
+
 
         // Se conserva el frontend original servido desde public/.
         app.use(express.static(path.join(__dirname, '..', 'public')));
