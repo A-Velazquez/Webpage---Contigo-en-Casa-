@@ -151,4 +151,160 @@ router.post('/logout', (req, res, next) => {
     });
 });
 
+
+
+// Actualizar nombre y correo del usuario autenticado.
+router.patch('/me', requireAuth, async (req, res, next) => {
+    try {
+        const body = req.body || {};
+        const fields = Object.keys(body);
+
+        if (fields.length === 0) {
+            return res.status(400).json({
+                message: 'Debes proporcionar al menos un dato para actualizar.'
+            });
+        }
+
+        // No permitimos modificar role, status, password u otros campos.
+        const allowedFields = ['nombre', 'email'];
+
+        if (fields.some(field => !allowedFields.includes(field))) {
+            return res.status(400).json({
+                message: 'Hay campos que no tienes permiso para modificar.'
+            });
+        }
+
+        let nombre;
+        let email;
+
+        if (Object.hasOwn(body, 'nombre')) {
+            if (typeof body.nombre !== 'string') {
+                return res.status(400).json({ message: 'Nombre inválido.' });
+            }
+
+            nombre = body.nombre.trim();
+
+            if (nombre.length < 2 || nombre.length > 40) {
+                return res.status(400).json({
+                    message: 'El nombre debe tener entre 2 y 40 caracteres.'
+                });
+            }
+        }
+
+        if (Object.hasOwn(body, 'email')) {
+            if (typeof body.email !== 'string') {
+                return res.status(400).json({ message: 'Correo inválido.' });
+            }
+
+            email = body.email.trim().toLowerCase();
+
+            if (
+                email.length > 254 ||
+                !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+            ) {
+                return res.status(400).json({
+                    message: 'Ingresa un correo electrónico válido.'
+                });
+            }
+        }
+
+        // Comprobamos que el nombre o correo no pertenezcan a otra cuenta.
+        const conditions = [];
+
+        if (nombre !== undefined) conditions.push({ nombre });
+        if (email !== undefined) conditions.push({ email });
+
+        const existingUser = await User.findOne({
+            _id: { $ne: req.user._id },
+            $or: conditions
+        });
+
+        if (existingUser) {
+            return res.status(409).json({
+                message: 'El nombre o correo ya están en uso.'
+            });
+        }
+
+        if (nombre !== undefined) req.user.nombre = nombre;
+        if (email !== undefined) req.user.email = email;
+
+        await req.user.save();
+
+        return res.json({
+            message: 'Datos de la cuenta actualizados correctamente.',
+            user: publicUser(req.user)
+        });
+
+    } catch (error) {
+        if (error.code === 11000) {
+            return res.status(409).json({
+                message: 'El nombre o correo ya están registrados.'
+            });
+        }
+
+        next(error);
+    }
+});
+
+
+// Cambiar contraseña del usuario autenticado.
+router.patch('/me/password', requireAuth, async (req, res, next) => {
+    try {
+        const { currentPassword, newPassword } = req.body || {};
+
+        if (
+            typeof currentPassword !== 'string' ||
+            typeof newPassword !== 'string' ||
+            !currentPassword ||
+            !newPassword
+        ) {
+            return res.status(400).json({
+                message: 'Debes proporcionar tu contraseña actual y la nueva.'
+            });
+        }
+
+        if (newPassword.length < 6) {
+            return res.status(400).json({
+                message: 'La nueva contraseña debe tener al menos 6 caracteres.'
+            });
+        }
+
+        // El middleware no carga la contraseña por seguridad.
+        // Por eso necesitamos consultarla explícitamente.
+        const user = await User.findById(req.user._id).select('+password');
+
+        if (!user) {
+            return res.status(404).json({
+                message: 'No se encontró la cuenta.'
+            });
+        }
+
+        const isCurrentPasswordCorrect =
+            await user.comparePassword(currentPassword);
+
+        if (!isCurrentPasswordCorrect) {
+            return res.status(400).json({
+                message: 'La contraseña actual es incorrecta.'
+            });
+        }
+
+        if (await user.comparePassword(newPassword)) {
+            return res.status(400).json({
+                message: 'La nueva contraseña debe ser diferente a la actual.'
+            });
+        }
+
+        // El middleware pre-save de User.js se encarga de hashearla.
+        user.password = newPassword;
+        await user.save();
+
+        return res.json({
+            message: 'Contraseña actualizada correctamente.'
+        });
+
+    } catch (error) {
+        next(error);
+    }
+});
+
 module.exports = router;

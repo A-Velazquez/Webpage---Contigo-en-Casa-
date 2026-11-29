@@ -1,5 +1,9 @@
 import { apiRequest } from '@/lib/api/apiClient';
-import type { AuthResponse, LoginCredentials, RegisterCredentials } from '@/types/auth';
+import type {
+  AuthResponse,
+  LoginCredentials,
+  RegisterCredentials,
+} from '@/types/auth';
 
 export function loginUser(credentials: LoginCredentials): Promise<AuthResponse> {
   return apiRequest<AuthResponse>('/auth/login', {
@@ -20,5 +24,29 @@ export function getCurrentUser(): Promise<AuthResponse> {
 }
 
 export function logoutUser(): Promise<{ message: string }> {
-  return apiRequest<{ message: string }>('/auth/logout', { method: 'POST' });
+  return apiRequest<{ message: string }>('/auth/logout', {
+    method: 'POST',
+  });
+}
+
+// Actualizar nombre y correo del usuario autenticado.
+export function updateCurrentUser(data: {
+  nombre: string;
+  email: string;
+}): Promise<AuthResponse> {
+  return apiRequest<AuthResponse>('/auth/me', {
+    method: 'PATCH',
+    body: JSON.stringify(data),
+  });
+}
+
+// Cambiar contraseña.
+export function changeCurrentPassword(data: {
+  currentPassword: string;
+  newPassword: string;
+}): Promise<{ message: string }> {
+  return apiRequest<{ message: string }>('/auth/me/password', {
+    method: 'PATCH',
+    body: JSON.stringify(data),
+  });
 }
