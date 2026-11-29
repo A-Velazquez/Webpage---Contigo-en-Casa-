@@ -9,7 +9,7 @@ const mongoose = require('mongoose');
 const { cargarEnv } = require('./config');
 const apiRoutes = require('./routes/api');
 const authRoutes = require('./routes/auth');
-const carePlanRoutes = require('./routes/carePlans');
+const carePlanRoutes = require('./routes/CarePlans');
 const adminRoutes = require('./routes/admin');
 
 // Carga .env local si existe. En Render se usan las variables del entorno.
