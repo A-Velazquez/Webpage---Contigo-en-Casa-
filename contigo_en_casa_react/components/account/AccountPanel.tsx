@@ -460,6 +460,7 @@ export default function AccountPanel() {
                           onChange={(event) =>
                             setProfileEmail(event.target.value)
                           }
+                          maxLength={254}
                           autoComplete="email"
                           required
                         />
@@ -644,6 +645,7 @@ export default function AccountPanel() {
                         onChange={(event) =>
                           setLoginEmail(event.target.value)
                         }
+                        maxLength={254}
                         autoComplete="email"
                         required
                       />
@@ -719,6 +721,7 @@ export default function AccountPanel() {
                         onChange={(event) =>
                           setRegisterEmail(event.target.value)
                         }
+                        maxLength={254}
                         autoComplete="email"
                         required
                       />

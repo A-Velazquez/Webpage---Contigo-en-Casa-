@@ -2,62 +2,150 @@ require('dotenv').config();
 const Notice = require('../models/Notice');
 
 exports.procesarConsultaIA = async (req, res) => {
-    const { nombre, categoria, descripcion } = req.body;
-
-    // Inputs
-    if (!nombre || !categoria || !descripcion) {
-        return res.status(400).json({ 
-            error: "Faltan datos obligatorios (nombre, categoría o descripción)." 
-        });
-    }
-
     try {
-        // Instructions so gemini has a context
-        const systemInstruction = "Eres un asistente médico virtual empático del programa 'Contigo en Casa' de la organización INADEJ en Arandas, Jalisco. Atiendes a personas con problemas de movilidad y adultos mayores. Das orientaciones breves, prácticas y seguras de salud, recordando siempre que es una guía preliminar y no sustituye una consulta médica. No hagas preguntas de seguimiento ni hagas saludos o introducciones, solo da la orientación";
+        // Comprobar que el cuerpo sea un objeto válido.
+        const body =
+            req.body && typeof req.body === 'object' && !Array.isArray(req.body)
+                ? req.body
+                : {};
 
-        // Create the message from the user
-        const mensajeUsuario = `Hola, mi nombre es ${nombre}. Mi consulta es de la categoría de '${categoria}'. Mi duda o problema es: "${descripcion}".`;
+        const allowedFields = ['nombre', 'categoria', 'descripcion'];
 
-        // Gemini api endpoint
+        if (Object.keys(body).some(field => !allowedFields.includes(field))) {
+            return res.status(400).json({
+                error: 'La solicitud contiene campos no permitidos.'
+            });
+        }
+
+        const nombre =
+            typeof body.nombre === 'string' ? body.nombre.trim() : '';
+
+        const categoria =
+            typeof body.categoria === 'string' ? body.categoria : '';
+
+        const descripcion =
+            typeof body.descripcion === 'string'
+                ? body.descripcion.trim()
+                : '';
+
+        const categoriasPermitidas = [
+            'rehabilitacion',
+            'nutricion',
+            'psicologia'
+        ];
+
+        // Validaciones de entrada.
+        if (!nombre || !categoria || !descripcion) {
+            return res.status(400).json({
+                error: 'Todos los campos son obligatorios.'
+            });
+        }
+
+        if (nombre.length < 2 || nombre.length > 60) {
+            return res.status(400).json({
+                error: 'El nombre debe tener entre 2 y 60 caracteres.'
+            });
+        }
+
+        if (!categoriasPermitidas.includes(categoria)) {
+            return res.status(400).json({
+                error: 'La categoría seleccionada no es válida.'
+            });
+        }
+
+        if (descripcion.length < 5 || descripcion.length > 1200) {
+            return res.status(400).json({
+                error: 'La descripción debe tener entre 5 y 1200 caracteres.'
+            });
+        }
+
+        // Comprobar que la clave de Gemini esté configurada.
         const apiKey = process.env.AI_API_KEY;
-        const geminiEndpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`;
 
-        const apiResponse = await fetch(geminiEndpoint, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-                system_instruction: {
-                    parts: [{ text: systemInstruction }]
+        if (!apiKey) {
+            console.error('Falta AI_API_KEY en las variables de entorno.');
+
+            return res.status(503).json({
+                error: 'El consultorio virtual no está disponible temporalmente.'
+            });
+        }
+
+        const systemInstruction =
+            "Eres un asistente virtual empático del programa 'Contigo en Casa' de INADEJ en Arandas, Jalisco. Atiendes a personas con problemas de movilidad y adultos mayores. Das orientaciones generales, breves, prácticas y seguras. Recuerda que tu respuesta no sustituye una consulta médica. No proporciones diagnósticos ni prescribas medicamentos.";
+
+        const mensajeUsuario =
+            `Hola, mi nombre es ${nombre}. Mi consulta es de la categoría '${categoria}'. Mi duda o problema es: "${descripcion}".`;
+
+        const geminiEndpoint =
+            `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${apiKey}`;
+
+        let apiResponse;
+
+        try {
+            apiResponse = await fetch(geminiEndpoint, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
                 },
-                contents: [{
-                    parts: [{ text: mensajeUsuario }]
-                }]
-            })
-        });
+                body: JSON.stringify({
+                    system_instruction: {
+                        parts: [{ text: systemInstruction }]
+                    },
+                    contents: [{
+                        parts: [{ text: mensajeUsuario }]
+                    }]
+                }),
+                signal: AbortSignal.timeout(20000)
+            });
+        } catch (error) {
+            console.error(
+                'No fue posible conectar con Gemini:',
+                error.message
+            );
+
+            return res.status(503).json({
+                error: 'El servicio de orientación no está disponible temporalmente. Inténtalo más tarde.'
+            });
+        }
 
         if (!apiResponse.ok) {
-            const errorData = await apiResponse.json();
-            console.error("Detalle del error de Gemini:", errorData);
-            throw new Error("Error en el servicio de Gemini API");
+            console.error(
+                'Gemini respondió con el estado:',
+                apiResponse.status
+            );
+
+            return res.status(502).json({
+                error: 'No fue posible obtener una respuesta del servicio de orientación.'
+            });
         }
 
         const data = await apiResponse.json();
 
-        // Extract the answer
-        const respuestaIA = data.candidates[0].content.parts[0].text;
+        const respuestaIA =
+            data.candidates?.[0]?.content?.parts
+                ?.map(part => part.text || '')
+                .join('')
+                .trim();
+
+        if (!respuestaIA) {
+            console.error('Gemini no devolvió contenido válido.');
+
+            return res.status(502).json({
+                error: 'No se recibió una respuesta válida. Inténtalo nuevamente.'
+            });
+        }
 
         return res.status(200).json({
             exito: true,
-            mensaje: "Consulta procesada correctamente con Gemini IA",
-            respuestaIA: respuestaIA
+            mensaje: 'Consulta procesada correctamente con Gemini IA.',
+            respuestaIA
         });
 
     } catch (error) {
-        console.error("Error al procesar la IA:", error);
-        return res.status(500).json({ 
-            error: "Ocurrió un error interno al procesar la consulta con la inteligencia artificial." 
+        console.error('Error al procesar la consulta:', error);
+
+        return res.status(500).json({
+            error: 'Ocurrió un error interno al procesar la consulta.'
         });
     }
 };

@@ -54,9 +54,21 @@ function saveSession(req) {
 // Registro. Nunca se acepta role/status desde el body: la cuenta nace como user activa.
 router.post('/register', registerLimiter, async (req, res, next) => {
     try {
-        const nombre = typeof req.body.nombre === 'string' ? req.body.nombre.trim() : '';
-        const email = typeof req.body.email === 'string' ? req.body.email.trim().toLowerCase() : '';
-        const password = typeof req.body.password === 'string' ? req.body.password : '';
+        const body =
+            req.body && typeof req.body === 'object' && !Array.isArray(req.body)
+            ? req.body
+            : {};
+
+        const nombre =
+            typeof body.nombre === 'string' ? body.nombre.trim() : '';
+
+        const email =
+            typeof body.email === 'string'
+            ? body.email.trim().toLowerCase()
+            : '';
+
+        const password =
+            typeof body.password === 'string' ? body.password : '';
 
         if (!nombre || !email || !password) {
             return res.status(400).json({ message: 'Todos los campos son obligatorios.' });
@@ -66,8 +78,13 @@ router.post('/register', registerLimiter, async (req, res, next) => {
             return res.status(400).json({ message: 'El nombre debe tener entre 2 y 40 caracteres.' });
         }
 
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            return res.status(400).json({ message: 'Ingresa un correo electrónico válido.' });
+        if (
+            email.length > 254 ||
+            !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+            ) {
+            return res.status(400).json({
+            message: 'Ingresa un correo electrónico válido.'
+            });
         }
 
         if (password.length < 6) {
@@ -97,8 +114,18 @@ router.post('/register', registerLimiter, async (req, res, next) => {
 // Inicio de sesión con regeneración de ID para reducir el riesgo de session fixation.
 router.post('/login', loginLimiter, async (req, res, next) => {
     try {
-        const email = typeof req.body.email === 'string' ? req.body.email.trim().toLowerCase() : '';
-        const password = typeof req.body.password === 'string' ? req.body.password : '';
+        const body =
+            req.body && typeof req.body === 'object' && !Array.isArray(req.body)
+            ? req.body
+            : {};
+
+        const email =
+            typeof body.email === 'string'
+            ? body.email.trim().toLowerCase()
+            : '';
+
+        const password =
+            typeof body.password === 'string' ? body.password : '';
 
         if (!email || !password) {
             return res.status(400).json({ message: 'Correo y contraseña son obligatorios.' });
