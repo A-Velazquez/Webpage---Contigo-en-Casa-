@@ -221,7 +221,7 @@ function normalizarVideoLocal(curado) {
         etiquetas: curado.etiquetas || [],
         duracionSegundos: duracion,
         duracion: formatearDuracion(duracion),
-        miniatura: '',
+        miniatura: '/images/tumbnail.jpg',
         videoUrl: urlVideoLocal(curado.archivoLocal),
         embedUrl: null,
         pagina: null,
