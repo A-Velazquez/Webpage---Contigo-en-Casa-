@@ -70,314 +70,50 @@ const PALABRAS_NO_CUIDADO =
 // Catálogo curado de Internet Archive (textos en español)
 // ---------------------------------------------------------------
 const CATALOGO_CURADO = [
-    // --- Masajes y terapia ---
     {
-        id: 'LIFEINMOTIONGeriatricCarePhysiotherapy',
-        categoria: 'terapia',
-        titulo: 'LIFE IN MOTION: Cuidados Geriátricos y Fisioterapia',
-        descripcion: 'Guía de HelpAge India sobre cuidados geriátricos y fisioterapia para que las personas mayores vivan de forma independiente y con dignidad.',
-        etiquetas: ['fisioterapia', 'adultos mayores', 'movilidad', 'geriatría']
-    },
-    {
-        id: 'aruntvmd-R.O.V.E.R.S._Presents_-_Joint_Mobility_Exercises',
-        categoria: 'terapia',
-        titulo: 'Movilidad Articular: Ejercicios para las Articulaciones',
-        descripcion: 'Rutina diaria de movilidad articular del Departamento de Envejecimiento y Discapacidades de Maryland, pensada para mantener las articulaciones flexibles sin salir de casa.',
-        etiquetas: ['movilidad', 'articulaciones', 'estiramientos', 'adultos mayores']
-    },
-    {
-        id: 'aruntvmd-R.O.V.E.R.S._Presents_-_VHA_Whole_Health_Joint_Mobility_Exercise',
-        categoria: 'terapia',
-        titulo: 'Movilidad Articular: Ejercicios de Salud Integral',
-        descripcion: 'Sesión de ejercicios de movilidad articular dentro del programa de salud integral para adultos mayores.',
-        etiquetas: ['movilidad', 'articulaciones', 'salud integral']
-    },
-    {
-        id: '543-hd',
-        categoria: 'terapia',
-        titulo: 'Yoga y Movilidad para Articulaciones Rígidas',
-        descripcion: 'Clase de 30 minutos de yoga suave para ganar movilidad en coyunturas rígidas: puente, rodilla al pecho, gato, guerrero y montaña.',
-        etiquetas: ['yoga', 'movilidad', 'rigidez', 'articulaciones']
-    },
-    {
-        id: 'KneeArthritisExercise',
-        categoria: 'terapia',
-        titulo: 'Ejercicio para la Artritis de la Rodilla',
-        descripcion: 'Rutina de yoga diario con ejercicios que ayudan a aliviar el dolor y la rigidez de la artritis en las rodillas.',
-        etiquetas: ['artritis', 'rodilla', 'dolor', 'yoga']
-    },
-    {
-        id: 'morning-stretch-1984-exercise-joanie-greggains-host',
-        categoria: 'terapia',
-        titulo: 'Estiramientos Matutinos',
-        descripcion: 'Rutina guiada de estiramientos para empezar el día con el cuerpo suelto y sin rigidez.',
-        etiquetas: ['estiramientos', 'rutina', 'flexibilidad']
-    },
-    {
-        id: 'citiohv-Natural_Solutions_for_Relieving_Arthritis_Low_Back_Pain',
-        categoria: 'terapia',
-        titulo: 'Soluciones Naturales para el Dolor de Espalda y la Artritis',
-        descripcion: 'El Dr. Buchanan explica cinco soluciones naturales y económicas para aliviar el dolor de espalda y la artritis.',
-        etiquetas: ['espalda', 'artritis', 'dolor', 'cuidado natural']
-    },
-    {
-        id: 'mctvmi-Ask_the_Chiropractor_Massage_Therapy_and_Exercise',
-        categoria: 'terapia',
-        titulo: 'Terapia de Masaje y Ejercicio',
-        descripcion: 'El programa Ask the Chiropractor habla de la terapia de masaje y del ejercicio como aliados del cuidado diario.',
-        etiquetas: ['masaje', 'terapia', 'ejercicio']
-    },
-    {
-        id: 'basic-clinical-massage-therapy',
-        archivo: 'CLINICAL MASSAGE Ch10.Leg,Ankle,Foot.ia.mp4',
-        categoria: 'terapia',
-        titulo: 'Masaje y Movilización de Piernas para Adultos Mayores',
-        descripcion: 'Clase de masaje clínico dedicada a piernas, tobillo y pie: técnicas para mejorar la circulación y reducir la rigidez sin salir de casa.',
-        etiquetas: ['masaje', 'piernas', 'movilización', 'circulación', 'adultos mayores']
-    },
-    {
-        id: 'basic-clinical-massage-therapy',
-        archivo: 'CLINICAL MASSAGE Ch07.Lower Back,Abdomen.ia.mp4',
-        categoria: 'terapia',
-        titulo: 'Masaje Clínico: Espalda Baja y Abdomen',
-        descripcion: 'Clase de masaje clínico donde se explican la anatomía y las técnicas de trabajo en la zona lumbar y abdominal.',
-        etiquetas: ['masaje', 'masaje clínico', 'espalda', 'abdomen']
-    },
-    {
-        id: 'Massage_Therapy_10-11-17',
-        categoria: 'terapia',
-        titulo: 'Terapia de Masaje: Conversación con un Profesional',
-        descripcion: 'Entrevista con una masajista profesional sobre su oficio, los cuidados del cuerpo y el trabajo con pacientes.',
-        etiquetas: ['masaje', 'terapia', 'profesional de la salud']
-    },
-    {
-        id: 'natural-massage-therapy',
-        categoria: 'terapia',
-        titulo: 'Masaje Natural',
-        descripcion: 'Sesión de masaje natural para relajar el cuerpo y favorizar la circulación de las piernas.',
-        etiquetas: ['masaje', 'relajación', 'circulación']
-    },
-    {
-        id: 'basicbackmassagetherapy',
-        categoria: 'terapia',
-        titulo: 'Masaje Básico de Espalda',
-        descripcion: 'Guía de masaje para la espalda con técnicas sencillas que se pueden aplicar en casa con apoyo.',
-        etiquetas: ['masaje', 'espalda', 'técnicas']
-    },
-    {
-        id: 'Exercise1949',
-        categoria: 'terapia',
-        titulo: 'Ejercicio y Salud',
-        descripcion: 'Película educativa de 1949 de dominio público que explica cómo el ejercicio melhora la salud y el bienestar.',
-        etiquetas: ['ejercicio', 'salud', 'dominio público']
-    },
-
-    // --- Nutrición ---
-    {
-        id: 'FoodAndNutrition',
-        categoria: 'nutricion',
-        titulo: 'Alimentos y Nutrición',
-        descripcion: 'Muestra cómo se distribuyen por el cuerpo los carbohidratos, las grasas, las proteínas, los minerales y las vitaminas.',
-        etiquetas: ['nutrición', 'vitaminas', 'proteínas', 'alimentos']
-    },
-    {
-        id: 'wexler-films-vitamins-from-food',
-        categoria: 'nutricion',
-        titulo: 'Vitaminas en los Alimentos',
-        descripcion: 'De dónde obtenemos las vitaminas que necesita el organismo y por qué conviene una dieta variada.',
-        etiquetas: ['vitaminas', 'alimentos', 'dieta']
-    },
-    {
-        id: 'NutritionAllAmericanMeal',
-        categoria: 'nutricion',
-        titulo: 'Nutrición: La Comida Norteamericana',
-        descripcion: 'Analiza la hamburguesa, las papas fritas y los refrescos, y explica los problemas de la comida rápida para la salud.',
-        etiquetas: ['nutrición', 'dieta', 'comida rápida', 'hábitos']
-    },
-    {
-        id: 'WartimeN1943',
-        categoria: 'nutricion',
-        titulo: 'Nutrición en Tiempos de Guerra',
-        descripcion: 'El papel de las agencias de bienestar social en la alimentación de las familias y su efecto en la salud.',
-        etiquetas: ['nutrición', 'alimentos', 'bienestar']
-    },
-    {
-        id: '200716_Citrus_in_Nutrition',
-        categoria: 'nutricion',
-        titulo: 'Cítricos en la Nutrición',
-        descripcion: 'Beneficios nutrimentales de los citrus y su historia para prevenir el escorbuto en los barcos.',
-        etiquetas: ['nutrición', 'cítricos', 'vitaminas', 'frutas']
-    },
-    {
-        id: 'water-friend-or-enemy',
-        categoria: 'nutricion',
-        titulo: 'Agua: ¿Amiga o Enemiga?',
-        descripcion: 'Corto animado de Disney de 1943 sobre la importancia de beber agua todos los días.',
-        etiquetas: ['hidratación', 'agua', 'animación']
-    },
-
-    // --- Para el cuidador ---
-    {
-        id: 'youtube-SWZpN4LiPBo',
+        id: 'local:cambio-sabana',
+        archivoLocal: 'Cambio de sabana con paciente en la cama.mp4',
         categoria: 'cuidador',
-        titulo: 'Cómo Transferir a un Paciente de la Cama a la Silla de Ruedas',
-        descripcion: 'Pasos a seguir para mover a un paciente de la cama a la silla de ruedas con ayuda y sin lastimarse.',
-        etiquetas: ['transferencia', 'cama', 'silla de ruedas', 'movimiento seguro']
+        titulo: 'Cambio de sábana con el paciente en la cama',
+        descripcion: 'Técnica paso a paso para cambiar la sábana con el paciente acostado, cuidando su comodidad y evitando esfuerzos innecesarios.',
+        etiquetas: ['cambio de sábana', 'higiene', 'cama', 'cuidador'],
+        duracionSegundos: 23
     },
     {
-        id: '5360-MCDHWellnessLectureBackInjuryPreventionandTreatment',
+        id: 'local:cuidado-postural',
+        archivoLocal: 'Cuidado postural para movilización de pacientes.mp4',
         categoria: 'cuidador',
-        titulo: 'Prevención y Tratamiento de Lesiones de la Espalda',
-        descripcion: 'Charla del Dr. Michael Mortenson sobre cómo prevenir y tratar las lesiones de espalda, clave para el cuidador.',
-        etiquetas: ['espalda', 'ergonomía', 'prevención', 'cuidador']
+        titulo: 'Cuidado postural para movilización de pacientes',
+        descripcion: 'Posturas y técnica corporal para movilizar a un paciente de forma segura, protegiendo la espalda de quien cuida.',
+        etiquetas: ['postura', 'movilización', 'ergonomía', 'cuidador'],
+        duracionSegundos: 54
     },
     {
-        id: 'Family_Caregiver_Series_-_The_Mechanics_of_Caregiving_-_Personal_Care_and_Equipment',
+        id: 'local:cambio-panal',
+        archivoLocal: 'Desmostracion de cambio de pañal a paciente.mp4',
         categoria: 'cuidador',
-        titulo: 'Mecánica del Cuidado: Higiene Personal y Equipo',
-        descripcion: 'Serie de cuidados en el hogar: cómo dar el baño en la cama, la higiene bucal y los cambios de posición.',
-        etiquetas: ['higiene', 'baño en cama', 'equipo', 'cuidado en casa']
+        titulo: 'Demostración de cambio de pañal a un paciente',
+        descripcion: 'Procedimiento para cambiar el pañal con higiene, comodidad y respeto por la persona cuidada.',
+        etiquetas: ['cambio de pañal', 'higiene', 'cuidado diario', 'cuidador'],
+        duracionSegundos: 39
     },
     {
-        id: 'Family_Caregiver_Series_-_The_Challenges_and_Rewards_of_Caregiving',
+        id: 'local:movilizacion-pacientes',
+        archivoLocal: 'Movilización de Pacientes.mp4',
         categoria: 'cuidador',
-        titulo: 'Retos y Recompensas del Cuidado',
-        descripcion: 'Una trabajadora social explica los retos emocionales del cuidado y las formas de sobrellevarlos.',
-        etiquetas: ['cuidador', 'emociones', 'apoyo', 'bienestar']
+        titulo: 'Movilización de pacientes',
+        descripcion: 'Métodos para mover a una persona con seguridad dentro de la cama y prevenir lesiones en el paciente y en el cuidador.',
+        etiquetas: ['movilización', 'prevención de lesiones', 'cama', 'cuidador'],
+        duracionSegundos: 303
     },
     {
-        id: 'Family_Caregiver_Series_-_Resources_for_Caregivers',
+        id: 'local:cama-silla-ruedas',
+        archivoLocal: 'Pasar paciente de cama a silla de ruedaws.mp4',
         categoria: 'cuidador',
-        titulo: 'Recursos para Cuidadores',
-        descripcion: 'Dónde encontrar apoyo, servicios y orientación para cuidar a un familiar con enfermedad grave.',
-        etiquetas: ['cuidador', 'recursos', 'red de apoyo']
-    },
-    {
-        id: 'the-educated-caregiver-vol-2',
-        archivo: 'VTS_01_1.mp4',
-        categoria: 'cuidador',
-        titulo: 'El Cuidador Preparado: Habilidades Prácticas',
-        descripcion: 'Baño en la cama, higiene bucal, cambio de sábana con el paciente, transferencias seguras y señales de alarma.',
-        etiquetas: ['cuidador', 'higiene', 'transferencias', 'habilidades']
-    },
-    {
-        id: 'NursingCareOfTheSickandInjured',
-        categoria: 'cuidador',
-        titulo: 'Cuidados de Enfermería para Enfermos y Lesionados',
-        descripcion: 'Cuidados generales del enfermo y atención a largo plazo de las lesiones en el hogar.',
-        etiquetas: ['enfermería', 'cuidados', 'paciente']
-    },
-    {
-        id: 'Nursing1942',
-        categoria: 'cuidador',
-        titulo: 'Enfermería: Una Carrera de Servicio',
-        descripcion: 'Película de 1942 de dominio público que presenta la enfermería como una carrera de servicio.',
-        etiquetas: ['enfermería', 'profesional', 'dominio público']
-    },
-    {
-        id: 'Aging_in_Place_A_Review_of_Home_Care',
-        categoria: 'cuidador',
-        titulo: 'Envejecer en Casa: Una Revisión del Cuidado en el Hogar',
-        descripcion: 'Conferencia sobre el cuidado domiciliario y las opciones para seguir viviendo en casa.',
-        etiquetas: ['envejecer en casa', 'cuidado domiciliario', 'adultos mayores']
-    },
-    {
-        id: 'cg_0130-Fall_Prevention_101_for_Older_Adults',
-        categoria: 'cuidador',
-        titulo: 'Prevención de Caídas 101 para Adultos Mayores',
-        descripcion: 'Una enfermera gerontóloga explica los riesgos de caída y qué puede hacer el cuidador para prevenirlas en casa.',
-        etiquetas: ['caídas', 'prevención', 'seguridad', 'cuidador']
-    },
-    {
-        id: 'Mature_Matters_-_Balance_and_Fall_Prevention',
-        categoria: 'cuidador',
-        titulo: 'Equilibrio y Prevención de Caídas',
-        descripcion: 'Los kinesiólogos explican cómo el trabajo de equilibrio reduce el riesgo de caídas en adultos mayores.',
-        etiquetas: ['equilibrio', 'caídas', 'kinesiología']
-    },
-    {
-        id: 'Preventing_falls_at_home',
-        categoria: 'cuidador',
-        titulo: 'Prevención de Caídas en Casa',
-        descripcion: 'Taller en un centro para adultos mayores con consejos para evitar accidentes por caídas dentro del hogar.',
-        etiquetas: ['caídas', 'hogar', 'prevención', 'seguridad']
-    },
-    {
-        id: 'Firstaidlifesavingandresuscitation-wellcome',
-        categoria: 'cuidador',
-        titulo: 'Primeros Auxilios, Rescate y Reanimación',
-        descripcion: 'Demostración de las técnicas de rescate, reanimación y uso del inhalador en caso de intoxicación.',
-        etiquetas: ['primeros auxilios', 'reanimación', 'rescate', 'emergencia']
-    },
-    {
-        id: 'Personal1950',
-        categoria: 'cuidador',
-        titulo: 'Higiene Personal (Parte I)',
-        descripcion: 'Película de 1942 de dominio público sobre los hábitos de higiene personal en la vida diaria.',
-        etiquetas: ['higiene', 'hábitos', 'dominio público']
-    },
-    {
-        id: 'general_personal_hygiene',
-        categoria: 'cuidador',
-        titulo: 'Higiene Personal General',
-        descripcion: 'Explicación de los cuidados diarios de la higiene personal y de cómo influyen en la salud.',
-        etiquetas: ['higiene', 'cuidados diarios', 'salud']
-    },
-    {
-        id: 'teeth_lesson_in_health_hygiene',
-        categoria: 'cuidador',
-        titulo: 'Dientes: Salud e Higiene',
-        descripcion: 'Clase práctica sobre el cuidado de los dientes y la higiene de la boca.',
-        etiquetas: ['salud bucal', 'dientes', 'higiene']
-    },
-    {
-        id: 'hpact-The_Golden_Years_Ep_10_Home_Safety',
-        categoria: 'cuidador',
-        titulo: 'Hogar Seguro para Personas Mayores',
-        descripcion: 'Cómo adaptar una casa para que sea segura y cómoda para una persona mayor.',
-        etiquetas: ['hogar', 'adaptaciones', 'seguridad', 'adultos mayores']
-    },
-    {
-        id: 'uxctvma-Uxbridge_Senior_Center_Presents_-_Home_Safety_Tips_More',
-        categoria: 'cuidador',
-        titulo: 'Consejos de Seguridad en el Hogar',
-        descripcion: 'Tips de seguridad doméstica dados por la policía local para adultos mayores.',
-        etiquetas: ['seguridad', 'hogar', 'consejos']
-    },
-    {
-        id: 'gov.dod.dimoc.25884',
-        categoria: 'cuidador',
-        titulo: 'Introducción a la Terapia Ocupacional',
-        descripcion: 'Casos que ilustran el valor y los principios de la terapia ocupacional en la vida diaria.',
-        etiquetas: ['terapia ocupacional', 'autonomía', 'actividades']
-    },
-    {
-        id: 'gov.dod.dimoc.30476',
-        categoria: 'cuidador',
-        titulo: 'Terapia Ocupacional en la Sala de Enfermería',
-        descripcion: 'Por qué el personal de enfermería debe dejar que el paciente se vista y se asee por sí mismo.',
-        etiquetas: ['terapia ocupacional', 'enfermería', 'autonomía']
-    },
-    {
-        id: 'AH-Our_Journey_Together-Best_Friends_Approach_to_Dementia_Care',
-        categoria: 'cuidador',
-        titulo: 'Cuidado de la Demencia: Enfoque de Mejores Amigos',
-        descripcion: 'Cómo acompañar día a día a personas con Alzheimer desde el respeto y la cercanía.',
-        etiquetas: ['demencia', 'alzheimer', 'cuidador', 'conducta']
-    },
-    {
-        id: 'Dementia_Care_-_What_s_Happening_Inside_the_Brain_and_How_Best_to_Connect_With_Your_Loved_One',
-        categoria: 'cuidador',
-        titulo: 'Cuidado de la Demencia: Qué Pasa en el Cerebro',
-        descripcion: 'Serie de charlas sobre el cuidado de la demencia y la mejor forma de conectar con el familiar.',
-        etiquetas: ['demencia', 'alzheimer', 'comunicación']
-    },
-    {
-        id: 'youtube-H4S1Afq4fps',
-        categoria: 'cuidador',
-        titulo: 'Ejercicios para Fortalecer la Deglución',
-        descripcion: 'Serie de ejercicios de deglución recomendados por el hospital para pacientes con problemas al comer.',
-        etiquetas: ['deglución', 'alimentación', 'paciente']
+        titulo: 'Pasar a un paciente de la cama a la silla de ruedas',
+        descripcion: 'Técnica de transferencia de la cama a la silla de ruedas con apoyo, equilibrio y seguridad para ambos.',
+        etiquetas: ['transferencia', 'silla de ruedas', 'movilización', 'cuidador'],
+        duracionSegundos: 78
     }
 ];
 
@@ -448,6 +184,52 @@ function urlDescarga(identificador, nombreArchivo) {
         .join('/');
 
     return `https://archive.org/download/${identificador}/${ruta}`;
+}
+
+// Base pública del backend. Los videos viven en public/videos y el frontend
+// se sirve desde otro dominio, así que la URL debe ser absoluta.
+function basePublica() {
+    const base =
+        process.env.PUBLIC_BASE_URL ||
+        process.env.RENDER_EXTERNAL_URL ||
+        (process.env.NODE_ENV === 'production'
+            ? 'https://contigo-en-casa.onrender.com'
+            : `http://localhost:${process.env.PORT || 3000}`);
+
+    return String(base).replace(/\/+$/, '');
+}
+
+// Arma la URL de un video local, codificando espacios y acentos.
+function urlVideoLocal(nombreArchivo) {
+    const ruta = String(nombreArchivo)
+        .split('/')
+        .map((parte) => encodeURIComponent(parte))
+        .join('/');
+
+    return `${basePublica()}/videos/${ruta}`;
+}
+
+// Convierte un video local del catálogo al formato de la videoteca.
+function normalizarVideoLocal(curado) {
+    const duracion = Number(curado.duracionSegundos || 0);
+
+    return {
+        id: curado.id,
+        titulo: curado.titulo,
+        descripcion: curado.descripcion,
+        categoria: curado.categoria,
+        etiquetas: curado.etiquetas || [],
+        duracionSegundos: duracion,
+        duracion: formatearDuracion(duracion),
+        miniatura: '',
+        videoUrl: urlVideoLocal(curado.archivoLocal),
+        embedUrl: null,
+        pagina: null,
+        fuente: 'Contigo en Casa',
+        autor: 'INADEJ',
+        licencia: 'Uso institucional',
+        anio: null
+    };
 }
 
 // Elige el mejor archivo de video para reproducir en la web
@@ -647,30 +429,11 @@ async function buscarEnInternetArchive(consulta) {
 
 // Carga el catálogo curado (usando el archivo local si ya existe)
 async function cargarCatalogoCurado() {
-    const catalogo = [];
-
-    // Vamos de cinco en cinco para no saturar el servidor de Internet Archive
-    const tamanhoLote = 5;
-
-    for (let inicio = 0; inicio < CATALOGO_CURADO.length; inicio += tamanhoLote) {
-        const parte = CATALOGO_CURADO.slice(inicio, inicio + tamanhoLote);
-
-        const resultados = await Promise.all(
-            parte.map(async (curado) => {
-                try {
-                    const metadatos = await pedirMetadatosConReintento(curado.id);
-                    return normalizarInternetArchive(curado.id, metadatos, curado);
-                } catch (error) {
-                    console.error(`No se pudo cargar el video ${curado.id}:`, error.message);
-                    return null;
-                }
-            })
-        );
-
-        catalogo.push(...resultados.filter((video) => video && video.videoUrl));
-    }
-
-    return catalogo;
+    // La videoteca muestra únicamente los videos institucionales guardados
+    // en public/videos. Ya no se consultan APIs externas para el catálogo.
+    return CATALOGO_CURADO
+        .filter((curado) => curado.archivoLocal)
+        .map((curado) => normalizarVideoLocal(curado));
 }
 
 // Si la API está caída, usamos el archivo JSON guardado en public/data
@@ -701,20 +464,6 @@ function leerCatalogoLocal() {
 async function obtenerCatalogo() {
     if (cacheVideos.size > 0) {
         return Array.from(cacheVideos.values());
-    }
-
-    const local = leerCatalogoLocal();
-
-    // Si ya tenemos el catálogo guardado, lo usamos de inmediato
-    if (local && local.length > 0) {
-        local.forEach((video) => cacheVideos.set(video.id, video));
-
-        // Y en segundo plano(actualizamos los datos con la API)
-        refrescarCatalogo().catch((error) =>
-            console.error('No se pudo refrescar el catálogo:', error.message)
-        );
-
-        return local;
     }
 
     const catalogo = await cargarCatalogoCurado();
@@ -853,32 +602,13 @@ async function obtenerVideos({ consulta = '', categoria = 'todos' } = {}) {
     const catalogo = await obtenerCatalogo();
     const termino = String(consulta || '').trim();
 
-    let videos = catalogo.filter((video) => {
+    // Solo se busca y filtra dentro de los videos institucionales.
+    return catalogo.filter((video) => {
         const coincideCategoria =
             categoria === 'todos' || categoria === 'sin filtro' || video.categoria === categoria;
 
         return coincideCategoria && coincideConTexto(video, termino);
     });
-
-    // Si el usuario escribió algo, también buscamos en las APIs públicas
-    if (termino) {
-        const externos = await buscarExternos(termino);
-
-        const yaTenemos = new Set(videos.map((video) => video.id));
-
-        externos.forEach((video) => {
-            const coincideCategoria =
-                categoria === 'todos' || categoria === 'sin filtro' || video.categoria === categoria;
-
-            // Los videos que vienen de las APIs ya vinieron filtrados por la búsqueda,
-            // así que aquí solo revisamos que no se repitan y que sí sean de la categoría.
-            if (!yaTenemos.has(video.id) && coincideCategoria) {
-                videos.push(video);
-            }
-        });
-    }
-
-    return videos;
 }
 
 // Busca en las APIs externas y junta los resultados

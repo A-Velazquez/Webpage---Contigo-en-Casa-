@@ -1,11 +1,15 @@
 /**
- * Genera el archivo public/data/videos.json
+ * Genera los archivos public/data/videos.json y
+ * contigo_en_casa_react/public/data/videos.json
  *
- * Ese archivo guarda una copia del catálogo de videos que viene de las APIs
- * públicas. La página lo usa como respaldo cuando el servidor Node no está
- * encendido, para que el filtrado siempre funcione.
+ * Ese archivo guarda una copia del catálogo de la videoteca. El frontend lo
+ * usa como respaldo cuando la API no responde, para que el filtrado siga
+ * funcionando.
  *
- * Cómo se usa:  node scripts/generar-catalogo.js
+ * En producción conviene definir PUBLIC_BASE_URL con la URL del backend para
+ * que los videos queden apuntando al dominio correcto:
+ *
+ *   PUBLIC_BASE_URL=https://contigo-en-casa.onrender.com node scripts/generar-catalogo.js
  */
 const fs = require('fs');
 const path = require('path');
@@ -15,12 +19,12 @@ const videoService = require('../src/services/videoService');
 cargarEnv();
 
 async function main() {
-    console.log('Consultando las APIs públicas de video...');
+    console.log('Generando el catálogo local de la videoteca...');
 
     const videos = await videoService.refrescarCatalogo();
 
     if (videos.length === 0) {
-        console.error('No se obtuvo ningún video. Revisa tu conexión a internet.');
+        console.error('No se obtuvo ningún video. Revisa el catálogo en videoService.js.');
         process.exit(1);
     }
 
@@ -31,16 +35,18 @@ async function main() {
         videos
     };
 
-    const carpeta = path.join(__dirname, '..', 'public', 'data');
-    const archivo = path.join(carpeta, 'videos.json');
+    const destinos = [
+        path.join(__dirname, '..', 'public', 'data', 'videos.json'),
+        path.join(__dirname, '..', 'contigo_en_casa_react', 'public', 'data', 'videos.json')
+    ];
 
-    if (!fs.existsSync(carpeta)) {
-        fs.mkdirSync(carpeta, { recursive: true });
+    const json = JSON.stringify(contenido, null, 2) + '\n';
+
+    for (const archivo of destinos) {
+        fs.mkdirSync(path.dirname(archivo), { recursive: true });
+        fs.writeFileSync(archivo, json, 'utf8');
+        console.log(`Listo: ${videos.length} videos guardados en ${archivo}`);
     }
-
-    fs.writeFileSync(archivo, JSON.stringify(contenido, null, 2), 'utf8');
-
-    console.log(`Listo: ${videos.length} videos guardados en ${archivo}`);
 }
 
 main().catch((error) => {
