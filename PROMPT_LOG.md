@@ -216,3 +216,158 @@ _How does this code integrate with the rest of your system? What is the core mec
 
 - [x] We can explain every single line of this code.
 - [x] We know exactly which file and line numbers this code is located in our repository.
+
+
+### Week [5] Log Entry
+### 1. High-Level Goal
+- Migrating the frontend to React and Next.js: Organizing the existing website into pages and reusable components while keeping the Express backend and its existing API functionality.
+- Understanding the new project structure: Separating the interface, API communication, application services and TypeScript data types.
+- Troubleshooting migration issues: Resolving component import problems and understanding which React components need client-side behavior.
+
+### 2. The Interaction Log
+AI Tool Used: ChatGPT
+General assistance requested: Help understanding how to structure the new React frontend with Next.js, how to distribute the existing website sections into pages and reusable components, and how to connect the new frontend with the Express backend. I also requested explanations and debugging help when some components or imports were not being recognized correctly.
+
+### What the AI Generated / Suggested: 
+The assistance focused on explaining the purpose of the Next.js App Router and proposing a separation between pages, shared components, API services and TypeScript types. It also helped clarify when a component needs client-side rendering because it uses React hooks or browser events, and how the frontend can make requests through a shared API client instead of repeating request logic in every component.
+
+### 3. The Human Audit & Modifications
+- What we changed/added: We adapted the suggested structure to the actual content and organization of our project instead of using a generic template. We kept the existing Express backend and connected the new frontend to it through the API client and the /backend rewrite. We also adjusted page names, navigation links, styles and component imports to match the files that actually existed in our repository.
+
+### 4. Integration & Learnings
+- Core Mechanics: I learned that Next.js uses the app directory to define pages and routes, while components can be reused in different parts of the interface. The lib folder keeps communication with the backend separate from the visual components, which makes the code easier to maintain. I also learned that React state and effects require client components, while pages can remain server components when they only need to render content.
+
+### 5. Oral Defense Self-Check
+- [ x] I can explain how a Next.js route is created and how it uses the components inside the project.
+- [ x] I can trace a request from a React component through the API client to the Express backend.
+- [ x] I can explain why some components use "use client" and others do not.
+
+
+### Week [6] Log Entry
+### 1. High-Level Goal
+- Improving account security: Replacing the earlier basic account handling with a session-based authentication system.
+- Protecting passwords and sessions: Using password hashing and storing session information in MongoDB.
+- Restricting access: Separating normal user permissions from administrator permissions.
+### 2. The Interaction Log
+AI Tool Used: ChatGPT
+
+### General assistance requested: 
+Help designing and understanding a more secure authentication flow for the project. I requested explanations of password hashing, session handling, protected routes, role verification and how these parts should work together between Express and MongoDB.
+
+What the AI Generated / Suggested: The assistance explained how bcrypt can hash passwords before saving them, how express-session can maintain a logged-in session, and how connect-mongo can store sessions in the database. It also helped organize the authentication flow into separate routes and middleware functions for checking a valid session and checking a user's role. Suggestions were also given for cookie settings and limiting repeated login and registration attempts.
+
+### 3. The Human Audit & Modifications
+
+- What we changed/added: We adapted the authentication structure to the models and routes already used by our Express backend. We configured the session store to use the existing MongoDB connection and set the cookie options according to the local and production environments. We also made sure that new accounts receive the normal user role by default and that the role is not accepted as an editable value from the registration form.
+
+### 4. Integration & Learnings
+- Core Mechanics: The frontend sends the login information to Express, but the backend is responsible for validating it and creating the session. The browser receives a session cookie, while the session data is stored on the server side in MongoDB. Protected endpoints use middleware to identify the user from that session before allowing access to private information.
+
+### 5. Oral Defense Self-Check
+- [ x] I can explain the difference between hashing a password and encrypting it.
+- [ x] I can describe how the browser's session cookie connects to the session stored in MongoDB.
+- [ ]x I can explain the difference between authentication and authorization.
+
+
+### Week [7] Log Entry
+### 1. High-Level Goal
+- Completing account management: Allowing registered users to update their profile information after logging in.
+- Adding password changes: Requiring the current password before accepting a new one.
+- Connecting the account interface with the backend: Keeping the user's information and navigation updated after account changes.
+### 2. The Interaction Log
+AI Tool Used: ChatGPT
+
+### General assistance requested: 
+Help implementing the profile editing and password change flows, including the backend endpoints, frontend forms, validation and the connection between the account interface and the authentication service.
+
+What the AI Generated / Suggested: The assistance helped organize the update operations into separate API routes and explained how the authenticated user can be loaded from the session before modifying their account. It also suggested using an allowlist of editable fields, checking the current password before changing it, and showing clear loading, success and error states in the React interface.
+
+### 3. The Human Audit & Modifications
+- What we changed/added: We adapted the forms and endpoint structures to the existing User model and AccountPanel component. We restricted profile updates to the name and email fields, while password changes use a separate endpoint. We also connected the account interface with the navigation so it can refresh the displayed account options after login or logout.
+
+### 4. Integration & Learnings
+- Core Mechanics: The account component manages the form state and calls the authentication service. The service sends the request through the shared API client, and Express checks the session before updating the user in MongoDB. This helped me understand how an account update travels through the entire application instead of being handled only inside the frontend.
+
+### 5. Oral Defense Self-Check
+- [ x] I can trace the profile update request from AccountPanel.tsx to the database.
+- [ x] I can explain why changing a password requires the current password.
+- [ x] I can identify which fields a normal user is allowed to modify.
+
+
+### Week [8] Log Entry
+### 1. High-Level Goal
+- Creating a care plan management system: Allowing each registered user to add, consult, edit and delete their own care plans.
+- Storing information across sessions: Saving plans in MongoDB so they remain available after refreshing the page or logging in again.
+- Protecting private information: Making sure users can only access plans that belong to their own accounts.
+
+### 2. The Interaction Log
+AI Tool Used: ChatGPT
+
+### General assistance requested: 
+Help designing the CRUD functionality for care plans, including the Mongoose model, REST API routes, validation rules and the React interface. I also requested help understanding how to associate every plan with its owner and prevent one account from accessing another account's plans.
+
+What the AI Generated / Suggested: The assistance helped organize the model fields and the four CRUD operations, and explained how the user ID from the authenticated session should be used in database queries. It also suggested separating the frontend service from the visual component and using TypeScript interfaces to keep the data sent and received by the API consistent.
+
+### 3. The Human Audit & Modifications
+- What we changed/added: We adapted the fields and categories to the needs of our project, including the title, description, category, frequency and status of each care plan. We made the backend assign the owner from the authenticated session instead of trusting a user ID sent by the browser. We also connected the new component with the account system and added messages for loading, validation, successful operations and errors.
+
+### 4. Integration & Learnings
+- Core Mechanics: The React component collects the plan information and calls the care plan service. The service sends the request to an Express route, which checks the session, validates the data and queries MongoDB using both the plan ID and the authenticated user's ID when necessary. I learned how CRUD operations work as a complete flow and why ownership must be checked by the backend for every private operation.
+
+### 5. Oral Defense Self-Check
+- [ x] I can explain the purpose of each CRUD HTTP method used by the care plan API.
+- [ x] I can explain how the userId field connects a plan with its owner.
+- [ x] I can explain how the application prevents one user from editing another user's plan.
+
+
+### Week [9] Log Entry
+### 1. High-Level Goal
+- Building the administrator dashboard: Creating a restricted area for managing public notices and registered accounts.
+- Managing public information: Allowing administrators to create, consult, edit, hide, publish and delete notices.
+- Managing account access: Allowing administrators to review registered users and activate or disable accounts.
+
+### 2. The Interaction Log
+AI Tool Used: ChatGPT
+
+### General assistance requested: 
+Help planning the administrator features and understanding how to protect the related API routes. I requested assistance with the relationship between administrator roles, backend middleware, notice management, user status management and the React dashboard.
+
+What the AI Generated / Suggested: The assistance helped structure the notice model and the administrator endpoints, and explained how requireAuth and requireRole can be used together to protect the complete administrator router. It also suggested returning only safe user fields from the user-management endpoint and adding restrictions for sensitive account actions.
+
+### 3. The Human Audit & Modifications
+- What we changed/added: We adapted the notice categories and fields to the content of Contigo en Casa. We connected the administrator panel to the existing authentication system and made sure that the backend, not only the navigation menu, controls access to administrative operations. We also added protections against disabling the current administrator or the last active administrator.
+
+### 4. Integration & Learnings
+- Core Mechanics: The administrator panel first checks the identity and role of the current user. After the backend confirms that the session belongs to an administrator, the frontend loads notices and users through the admin service. Each management action then sends a separate request to an Express endpoint that checks the administrator permissions again before changing MongoDB data.
+
+### 5. Oral Defense Self-Check
+- [ x] I can explain why administrator permissions must be checked on the backend.
+- [ x] I can trace how a notice created in the dashboard becomes available on the public home page.
+- [ x] I can explain the difference between hiding a notice and deleting it.
+
+
+### Week [10] Log Entry
+### 1. High-Level Goal
+- Improving validation and error handling: Making the registration, login and consultation endpoints more resilient to incomplete or unexpected requests.
+- Keeping frontend and backend validation consistent: Checking the same important fields on both sides of the application.
+- Adding request protection and testing: Applying a limit to consultation requests and verifying how the backend responds to invalid input.
+
+### 2. The Interaction Log
+AI Tool Used: ChatGPT
+
+### General assistance requested: 
+Help reviewing the validation already present in the authentication and consultation flows, identifying cases that could cause unexpected server errors, and making the frontend validation more consistent with the backend rules. I also requested explanations of request rate limiting and guidance for testing the API responses.
+
+What the AI Generated / Suggested: The assistance helped organize defensive checks for request bodies and field types, validate allowed fields and value lengths, and handle external API errors without exposing internal details to the user. It also explained how a request limiter can restrict repeated calls to an endpoint and how to use command-line HTTP requests to test status codes.
+
+### 3. The Human Audit & Modifications
+- What we changed/added: We adapted the suggested checks to the existing validation rules of our project rather than replacing the current API structure. We updated the consultation form and its backend controller, improved the handling of missing request data in authentication routes, and added the consultation rate limiter. We then ran the Next.js production build and used curl to test incomplete login, registration and consultation requests.
+- Testing note: The missing-data requests returned 400 Bad Request as expected. The consultation limit was added to the code, but the 429 Too Many Requests response was not observed during the deployed test, so that specific behavior remained unconfirmed.
+
+### 4. Integration & Learnings
+- Core Mechanics: Frontend validation makes the application easier to use by showing problems before sending a request. Backend validation is still necessary because requests can be sent without using the interface. I also learned to distinguish between different HTTP status codes: for example, 400 means the request data is invalid, while 429 indicates that a request limit has been reached.
+
+### 5. Oral Defense Self-Check
+- [ X] I can explain why validation must exist in both the frontend and backend.
+- [ X] I can explain the difference between a validation error and a rate-limit response.
+- [ X] I can describe how I tested the endpoints and interpreted their HTTP status codes.
