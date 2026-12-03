@@ -41,20 +41,17 @@ not exactly how it does it. It is really frustrating to be honest.
 Santiago is doing the best for the team, he is really taking the leadership and making sure that the rest of us keep up
 the good work. Even though Viktor is new to the team, I really hope we can get along and work well together.
 
-## Personal Session [2] Log Entry
+## Personal Session [3] Log Entry
 
 ### ⏱️ Session Overview
 
-- **Date:** 2026-10-22
-- **Module/Feature Scope:** Implementing the filter, videos library of the "videoteca", and making sure it works in github pages
+- **Date:** 2026-12-02
+- **Module/Feature Scope:** Implementation of INADEJ videos, Admin privileges and "Render" transitio
 
 ### Notes about my work
 
-I am really having trouble understanding the code. It is being necessary for me to have the AI agent in my computer not only to explain
-what a function does, but what each line of code does and how does each file interact with each other. I can understand what the code "does" but
-not exactly how it does it. It is really frustrating to be honest.
+Lately, I am having more sucess in understanding how the diferent files and functions work with each other. The only thing that still needs work from me is to understand how the code does it. For the moment, I am the one who makes sure that the page in Render works as it should.
 
 ### Notes about my teammates work
 
-Santiago is doing the best for the team, he is really taking the leadership and making sure that the rest of us keep up
-the good work. Even though Viktor is new to the team, I really hope we can get along and work well together.
+Santiago did really end up being the leader of the team. Always making sure to keep the project forward with a vision. He really is helpful and also asks me what should we improve instead of staying with his ideas. I really am glad I was able to do this project with him.
