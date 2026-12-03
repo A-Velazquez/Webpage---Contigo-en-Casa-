@@ -163,7 +163,6 @@ _What must be done next to build on this session's progress?_
 2. Get better colors for the webpages.
 3. Film original videos to put in the video library.
 
-
 ## Session [4] Log Entry
 
 ### ⏱️ Session Overview
@@ -311,3 +310,39 @@ _What must be done next to build on this session's progress?_
 
 1. Add INADEJ's videos to the videoteca
 2. Integrate them with the filter and search system
+
+## Session [8] Log Entry
+
+### ⏱️ Session Overview
+
+- **Date:** 2026-12-01
+- **Module/Feature Scope:** Implementation of INADEJ videos, Admin privileges and "Render" transition
+- **Est. Time Invested:** 3.5 hours
+- **Active Developers:** Adrian Isaac Velazquez Ramirez
+
+### 🎯 Session Goals
+
+- [x] Goal 1: Change the videos and only have the ones created by INADEJ
+- [x] Goal 2: Add an admin account that has special privileges
+- [x] Goal 3: Fix "Render" so the changes made by react actually appear
+
+### 🔨 Tasks Completed
+
+- [x] **INADEJ Videos:** Updated `videos.html` to include INADEJ videos being located in public/videos
+- [x] **Admin:** Created and assigned admin privileges to a user, such as being able to see the names of all users and creat announcements for everyone to see.
+- [x] **Render related issue:** Had to create a new service for the front end called "web service", the previous one was just a static webpage
+
+### 🧠 Concepts Mastered & Key Learnings
+
+- **Render Shanenigans** There is actually a diference for the "services" render provides
+
+### 🛠️ Systematic Bug & Error Tracker
+
+- **Roadblock 1 (The Error):**
+  - ❌ \_Error Message / Behavior: The changes from react werent appearing in Render
+  - ⚙️ _Diagnostic Action:_ Investigated how Render deals with react
+  - ✅ _Root Cause & Resolution:_ Created another "service" for the front end called "web service", the previous one was just a static webpage
+
+### 🔮 Next Horizon Actions
+
+1. Practice for the presentation
