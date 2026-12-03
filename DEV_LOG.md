@@ -346,3 +346,265 @@ _What must be done next to build on this session's progress?_
 ### 🔮 Next Horizon Actions
 
 1. Practice for the presentation
+
+
+---
+
+## Session [9] Log Entry
+
+### ⏱️ Session Overview
+
+- **Date:** 2026-11-26
+- **Module/Feature Scope:** Creating the new React frontend and starting the migration to Next.js
+- **Est. Time Invested:** Not recorded
+- **Active Developers:** Santiago López Estrada
+
+### 🎯 Session Goals
+
+- [x] Goal 1: Start migrating the original HTML, CSS and JavaScript frontend to React using Next.js.
+- [x] Goal 2: Organize the application into pages, reusable components and supporting libraries.
+- [x] Goal 3: Keep the existing Express backend connected to the new frontend.
+
+### 🔨 Tasks Completed
+
+- [x] **Next.js Setup:** Created the new React application and established its main pages using the Next.js App Router.
+- [x] **Project Organization:** Organized the code into folders such as `app`, `components`, `lib` and `types` to separate pages, reusable elements, API functions and TypeScript definitions.
+- [x] **Backend Connection:** Configured a shared API client and a Next.js rewrite to allow the new frontend to communicate with the existing Express backend.
+- [x] **Component Integration:** Identified which components needed to run on the client side because they use React state, effects or user interactions.
+
+### 🧠 Concepts Mastered & Key Learnings
+
+- **React and Next.js Architecture:** Learned how React components can be reused across different pages and how the Next.js App Router organizes application routes. Also understood the difference between client and server components.
+
+### 🛠️ Systematic Bug & Error Tracker
+
+- **Roadblock 1 (The Error):**
+  - ❌ _Error Message / Behavior:_ `Module not found: Can't resolve '../components/Sample'`.
+  - ⚙️ _Diagnostic Action:_ Checked the component folder structure and compared the import path with the actual file location.
+  - ✅ _Root Cause & Resolution:_ The import path was incorrect. After correcting it, the component could be found and the application compiled correctly.
+
+### 🔮 Next Horizon Actions
+
+1. Connect the new frontend with the existing backend functionality.
+2. Continue migrating the account and other interactive sections.
+3. Implement a more complete authentication system.
+
+---
+
+## Session [10] Log Entry
+
+### ⏱️ Session Overview
+
+- **Date:** 2026-11-28
+- **Module/Feature Scope:** Implementing secure authentication, user sessions and role-based access
+- **Est. Time Invested:** Not recorded
+- **Active Developers:** Santiago López Estrada
+
+### 🎯 Session Goals
+
+- [x] Goal 1: Improve the registration and login system.
+- [x] Goal 2: Implement persistent sessions using MongoDB.
+- [x] Goal 3: Separate regular users from administrators through role-based permissions.
+
+### 🔨 Tasks Completed
+
+- [x] **Password Security:** Integrated `bcrypt` to hash passwords before storing them in MongoDB and compare submitted passwords during login.
+- [x] **Session Management:** Configured `express-session` and `connect-mongo` to store user sessions in MongoDB instead of keeping them only in server memory.
+- [x] **Secure Cookies:** Configured session cookies with options such as `HttpOnly`, `SameSite` and `Secure` in production.
+- [x] **Authentication Middleware:** Implemented middleware to verify whether a user has a valid session before accessing protected routes.
+- [x] **Role Permissions:** Added role verification middleware to restrict administrator functionality to authorized accounts.
+- [x] **Request Limits:** Added rate limits to registration and login to reduce repeated attempts.
+
+### 🧠 Concepts Mastered & Key Learnings
+
+- **Authentication and Authorization:** Understood the difference between verifying a user's identity and checking what actions that user is allowed to perform. Also learned how sessions and cookies allow the backend to recognize a user across multiple requests.
+
+### 🛠️ Systematic Bug & Error Tracker
+
+- **Roadblock 1 (The Error):**
+  - ❌ _Error Message / Behavior:_ Protected routes must not allow access to users who are not logged in or do not have the required role.
+  - ⚙️ _Diagnostic Action:_ Tested protected endpoints without a valid session and tested administrator endpoints using a regular user account.
+  - ✅ _Root Cause & Resolution:_ Added and verified authentication and role-checking middleware. Requests without a valid session returned `401 Unauthorized`, while regular users attempting to access administrator endpoints received `403 Forbidden`.
+
+### 🔮 Next Horizon Actions
+
+1. Add account profile editing.
+2. Implement password management.
+3. Test the authentication flow through the React interface.
+
+---
+
+## Session [11] Log Entry
+
+### ⏱️ Session Overview
+
+- **Date:** 2026-11-28
+- **Module/Feature Scope:** Adding account profile editing and password management
+- **Est. Time Invested:** Not recorded
+- **Active Developers:** Santiago López Estrada
+
+### 🎯 Session Goals
+
+- [x] Goal 1: Allow users to update their personal account information.
+- [x] Goal 2: Add a functionality to change account passwords.
+- [x] Goal 3: Connect the new account features with the backend authentication system.
+
+### 🔨 Tasks Completed
+
+- [x] **Profile Editing:** Added backend functionality to update the authenticated user's name and email.
+- [x] **Password Management:** Implemented a separate route to change the password, requiring the user's current password before accepting a new one.
+- [x] **Field Restrictions:** Restricted profile updates to allowed fields, preventing users from changing their own role or account status.
+- [x] **Account Interface:** Expanded `AccountPanel.tsx` with account overview, profile editing and password change sections.
+- [x] **Navigation Updates:** Connected authentication state changes with the navigation bar so its displayed options update after login or logout.
+
+### 🧠 Concepts Mastered & Key Learnings
+
+- **Authenticated Data Updates:** Learned how frontend forms, API services and backend routes work together to update database records. Also understood why the backend must verify the user's session and restrict which fields can be modified.
+
+### 🛠️ Systematic Bug & Error Tracker
+
+- **Roadblock 1 (The Error):**
+  - ❌ _Error Message / Behavior:_ Profile updates and password changes needed to be restricted to the authenticated account.
+  - ⚙️ _Diagnostic Action:_ Reviewed the backend routes and checked which fields were accepted from the request body.
+  - ✅ _Root Cause & Resolution:_ Added authentication requirements and field allowlists. Password changes also require verification of the current password before saving the new one.
+
+### 🔮 Next Horizon Actions
+
+1. Implement the care plans functionality.
+2. Make sure each user can only manage their own information.
+3. Test data persistence after refreshing the application.
+
+---
+
+## Session [12] Log Entry
+
+### ⏱️ Session Overview
+
+- **Date:** 2026-11-28
+- **Module/Feature Scope:** Implementing the Care Plans CRUD functionality
+- **Est. Time Invested:** Not recorded
+- **Active Developers:** Santiago López Estrada
+
+### 🎯 Session Goals
+
+- [x] Goal 1: Allow users to create and manage their own care plans.
+- [x] Goal 2: Implement the four CRUD operations through REST API endpoints.
+- [x] Goal 3: Protect each user's plans from being accessed or modified by other accounts.
+
+### 🔨 Tasks Completed
+
+- [x] **Database Model:** Created the `CarePlan` model to define the information stored for each plan, including title, description, category, frequency, status and owner.
+- [x] **Backend CRUD Routes:** Implemented endpoints to create, retrieve, update and delete care plans.
+- [x] **Data Ownership:** Associated each plan with the authenticated user's ID, obtained from the backend session rather than trusting an ID sent by the frontend.
+- [x] **Access Protection:** Added ownership checks to the database queries used to retrieve, update or delete individual plans.
+- [x] **Frontend Integration:** Created and connected the `CarePlansPanel` component, care plan service and TypeScript types.
+- [x] **User Interface:** Added forms and actions to create, view, edit and delete plans, with validation and feedback messages.
+
+### 🧠 Concepts Mastered & Key Learnings
+
+- **CRUD and Data Ownership:** Learned how Create, Read, Update and Delete operations are implemented through REST API routes. Also understood how associating database records with a user ID and checking ownership in every relevant query prevents users from accessing other accounts' information.
+
+### 🛠️ Systematic Bug & Error Tracker
+
+- **Roadblock 1 (The Error):**
+  - ❌ _Error Message / Behavior:_ A user could potentially try to access a care plan belonging to another account by changing the plan ID in a request.
+  - ⚙️ _Diagnostic Action:_ Tested the application using multiple accounts and attempted to retrieve another user's plan.
+  - ✅ _Root Cause & Resolution:_ Updated the backend queries to check both the requested plan ID and the authenticated user's ID. A plan belonging to another user is therefore not returned or modified.
+
+### 🔮 Next Horizon Actions
+
+1. Implement the administrator dashboard.
+2. Add notice management and user account management.
+3. Verify that administrator permissions are enforced by the backend.
+
+---
+
+## Session [13] Log Entry
+
+### ⏱️ Session Overview
+
+- **Date:** 2026-11-28
+- **Module/Feature Scope:** Developing the administrator dashboard and management APIs
+- **Est. Time Invested:** Not recorded
+- **Active Developers:** Santiago López Estrada
+
+### 🎯 Session Goals
+
+- [x] Goal 1: Create an administrator dashboard with restricted access.
+- [x] Goal 2: Allow administrators to create and manage public notices.
+- [x] Goal 3: Allow administrators to consult registered users and manage their account status.
+
+### 🔨 Tasks Completed
+
+- [x] **Notice Model:** Created the `Notice` model to store notice titles, messages, categories, publication status and the administrator who created them.
+- [x] **Administrator API:** Implemented protected routes to create, retrieve, update and delete notices.
+- [x] **User Management:** Added endpoints to retrieve basic information about registered users and activate or disable accounts.
+- [x] **Permission Restrictions:** Protected all administrator routes with authentication and role verification middleware.
+- [x] **Account Protection:** Added restrictions to prevent administrators from disabling their own account or the last active administrator.
+- [x] **Admin Dashboard:** Developed the `AdminPanel` component with separate sections for notices and user management.
+- [x] **Public Notices:** Connected the notice system with the home page so visitors can see notices that administrators have published.
+
+### 🧠 Concepts Mastered & Key Learnings
+
+- **Role-Based Access Control:** Understood how the application separates administrator permissions from regular user permissions. Also learned that hiding an administrator link in the frontend is not sufficient; the backend must independently verify the user's role before allowing access to protected operations.
+
+### 🛠️ Systematic Bug & Error Tracker
+
+- **Roadblock 1 (The Error):**
+  - ❌ _Error Message / Behavior:_ Regular users must not be able to access administrator data or modify notices and accounts.
+  - ⚙️ _Diagnostic Action:_ Tested administrator endpoints using a regular user session.
+  - ✅ _Root Cause & Resolution:_ Applied authentication and administrator-role middleware to the complete administrator router, preventing unauthorized requests from reaching its operations.
+
+### 🔮 Next Horizon Actions
+
+1. Improve validation across the backend routes.
+2. Review error handling for incomplete or unexpected requests.
+3. Perform final checks before the project presentation.
+
+---
+
+## Session [14] Log Entry
+
+### ⏱️ Session Overview
+
+- **Date:** 2026-11-30
+- **Module/Feature Scope:** Improving data validation, error handling and final backend checks
+- **Est. Time Invested:** Not recorded
+- **Active Developers:** Santiago López Estrada
+
+### 🎯 Session Goals
+
+- [x] Goal 1: Improve validation for registration, login and other backend requests.
+- [x] Goal 2: Make the virtual consultation form and backend validations consistent.
+- [x] Goal 3: Add request limits to the virtual consultation endpoint and perform final checks.
+
+### 🔨 Tasks Completed
+
+- [x] **Authentication Validation:** Improved the registration and login routes to handle missing or incorrectly formatted request bodies and added field length and email format checks.
+- [x] **Allowed Fields:** Reviewed backend routes to ensure that each operation only accepts the fields it is supposed to modify.
+- [x] **Consultation Validation:** Improved frontend validation for the name and description fields, and added corresponding backend checks for allowed fields, categories and input lengths.
+- [x] **Rate Limiting:** Added a limit of 10 virtual consultation requests per IP address within a 15-minute period to reduce excessive calls to the external AI service.
+- [x] **API Testing:** Used `curl` to test missing and invalid data in registration, login and consultation requests.
+- [x] **Build Verification:** Ran the Next.js production build and checked the modified files for formatting problems before committing the changes.
+
+### 🧠 Concepts Mastered & Key Learnings
+
+- **Backend Validation and Error Handling:** Learned why validation must be performed on the backend even when the frontend already checks user input. Also understood how HTTP status codes help communicate whether a request was invalid, unauthorized or temporarily unavailable.
+
+### 🛠️ Systematic Bug & Error Tracker
+
+- **Roadblock 1 (The Error):**
+  - ❌ _Error Message / Behavior:_ Requests with missing or incorrectly formatted data needed to be rejected without causing unexpected server errors.
+  - ⚙️ _Diagnostic Action:_ Tested registration, login and consultation endpoints using `curl` with incomplete or invalid request data.
+  - ✅ _Root Cause & Resolution:_ Improved request-body checks and backend validation. The tested invalid requests returned `400 Bad Request` responses instead of causing the server to fail.
+
+- **Roadblock 2 (The Error):**
+  - ❌ _Error Message / Behavior:_ The consultation endpoint also needed to restrict excessive requests to the external AI service.
+  - ⚙️ _Diagnostic Action:_ Reviewed the rate-limit configuration and the expected `429 Too Many Requests` response.
+  - ✅ _Root Cause & Resolution:_ Configured the limit of 10 requests per IP address every 15 minutes. The invalid-input tests were successful, but the `429` response itself was not observed during testing, so this specific behavior remained unconfirmed.
+
+### 🔮 Next Horizon Actions
+
+1. Review the main project functionalities and their connections.
+2. Verify the final integrated version of the application.
+3. Prepare for the oral presentation and technical questions.
